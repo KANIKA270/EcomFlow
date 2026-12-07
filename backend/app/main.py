@@ -1,24 +1,27 @@
+
 from fastapi import FastAPI
+from app.core.config import settings
 
 app = FastAPI(
-    title="EcomFlow API",
-    description="AI-powered Business Communication and Automation Platform",
-    version="0.1.0"
+    title=settings.APP_NAME + " API",
+    description=settings.APP_DESCRIPTION,
+    version=settings.APP_VERSION
 )
+
 
 @app.get("/")
 def home():
     return {
-        "platform": "EcomFlow",
+        "platform": settings.APP_NAME,
         "message": "Every Conversation Moves Business Forward.",
         "status": "running",
-        "version": "0.1.0"
+        "version": settings.APP_VERSION
     }
+
 
 @app.get("/health")
 def health_check():
     return {
         "status": "healthy",
-        "application": "EcomFlow Backend"
+        "application": settings.APP_NAME
     }
-}
