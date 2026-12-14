@@ -63,3 +63,17 @@ def get_current_user(
         raise unauthorized
 
     return user
+
+
+def get_current_owner(
+    current_user: User = Depends(get_current_user)
+) -> User:
+    """Allow access only to business owners."""
+
+    if current_user.role != "owner":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only business owners can perform this action."
+        )
+
+    return current_user

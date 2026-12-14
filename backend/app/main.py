@@ -2,6 +2,7 @@
 from fastapi import FastAPI
 from app.core.config import settings
 from app.api.routes.auth import router as auth_router
+from app.api.routes.employees import router as employees_router
 
 app = FastAPI(
     title=settings.APP_NAME + " API",
@@ -28,3 +29,5 @@ def health_check():
     }
 
 app.include_router(auth_router)
+
+app.include_router(employees_router)
