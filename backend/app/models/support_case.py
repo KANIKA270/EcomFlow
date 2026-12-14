@@ -1,5 +1,9 @@
-
-from sqlalchemy import String, Text, ForeignKey
+from sqlalchemy import (
+    String,
+    Text,
+    ForeignKey,
+    ForeignKeyConstraint
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.base import Base
@@ -8,7 +12,23 @@ from app.database.base import Base
 class SupportCase(Base):
     __tablename__ = "support_cases"
 
-    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["business_id", "conversation_id"],
+            ["conversations.business_id", "conversations.id"],
+            name="fk_support_case_business_conversation"
+        ),
+        ForeignKeyConstraint(
+            ["business_id", "assigned_user_id"],
+            ["users.business_id", "users.id"],
+            name="fk_support_case_business_user"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+        index=True
+    )
 
     business_id: Mapped[int] = mapped_column(
         ForeignKey("businesses.id"),
@@ -17,7 +37,6 @@ class SupportCase(Base):
     )
 
     conversation_id: Mapped[int] = mapped_column(
-        ForeignKey("conversations.id"),
         nullable=False,
         index=True
     )
@@ -33,12 +52,12 @@ class SupportCase(Base):
     )
 
     assigned_user_id: Mapped[int | None] = mapped_column(
-        ForeignKey("users.id"),
         nullable=True
     )
 
     status: Mapped[str] = mapped_column(
         String(30),
         default="received",
+        server_default="'received'",
         nullable=False
     )

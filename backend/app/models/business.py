@@ -30,6 +30,6 @@ class Business(Base):
 
     is_active: Mapped[bool] = mapped_column(
         Boolean,
-        default=True,
+        default=True, server_default="true",
         nullable=False
     )

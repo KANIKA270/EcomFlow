@@ -1,5 +1,9 @@
-
-from sqlalchemy import String, Boolean, ForeignKey, UniqueConstraint
+from sqlalchemy import (
+    String,
+    Boolean,
+    ForeignKey,
+    UniqueConstraint
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.base import Base
@@ -14,9 +18,17 @@ class Customer(Base):
             "email",
             name="uq_customer_business_email"
         ),
+        UniqueConstraint(
+            "business_id",
+            "id",
+            name="uq_customer_business_id_id"
+        ),
     )
 
-    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+        index=True
+    )
 
     business_id: Mapped[int] = mapped_column(
         ForeignKey("businesses.id"),
@@ -42,5 +54,6 @@ class Customer(Base):
     is_active: Mapped[bool] = mapped_column(
         Boolean,
         default=True,
+        server_default="true",
         nullable=False
     )

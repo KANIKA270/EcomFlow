@@ -1,5 +1,9 @@
-
-from sqlalchemy import String, ForeignKey
+from sqlalchemy import (
+    String,
+    ForeignKey,
+    ForeignKeyConstraint,
+    UniqueConstraint
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.base import Base
@@ -8,7 +12,28 @@ from app.database.base import Base
 class Conversation(Base):
     __tablename__ = "conversations"
 
-    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    __table_args__ = (
+        UniqueConstraint(
+            "business_id",
+            "id",
+            name="uq_conversation_business_id_id"
+        ),
+        ForeignKeyConstraint(
+            ["business_id", "customer_id"],
+            ["customers.business_id", "customers.id"],
+            name="fk_conversation_business_customer"
+        ),
+        ForeignKeyConstraint(
+            ["business_id", "assigned_user_id"],
+            ["users.business_id", "users.id"],
+            name="fk_conversation_business_user"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+        index=True
+    )
 
     business_id: Mapped[int] = mapped_column(
         ForeignKey("businesses.id"),
@@ -17,13 +42,11 @@ class Conversation(Base):
     )
 
     customer_id: Mapped[int] = mapped_column(
-        ForeignKey("customers.id"),
         nullable=False,
         index=True
     )
 
     assigned_user_id: Mapped[int | None] = mapped_column(
-        ForeignKey("users.id"),
         nullable=True
     )
 
@@ -35,5 +58,6 @@ class Conversation(Base):
     status: Mapped[str] = mapped_column(
         String(30),
         default="ai_active",
+        server_default="'ai_active'",
         nullable=False
     )

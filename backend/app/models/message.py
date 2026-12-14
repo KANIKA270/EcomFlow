@@ -1,5 +1,9 @@
-
-from sqlalchemy import String, Text, ForeignKey
+from sqlalchemy import (
+    String,
+    Text,
+    ForeignKey,
+    ForeignKeyConstraint
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.base import Base
@@ -8,10 +12,26 @@ from app.database.base import Base
 class Message(Base):
     __tablename__ = "messages"
 
-    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["business_id", "conversation_id"],
+            ["conversations.business_id", "conversations.id"],
+            name="fk_message_business_conversation"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+        index=True
+    )
+
+    business_id: Mapped[int] = mapped_column(
+        ForeignKey("businesses.id"),
+        nullable=False,
+        index=True
+    )
 
     conversation_id: Mapped[int] = mapped_column(
-        ForeignKey("conversations.id"),
         nullable=False,
         index=True
     )
@@ -29,5 +49,6 @@ class Message(Base):
     message_type: Mapped[str] = mapped_column(
         String(30),
         default="text",
+        server_default="'text'",
         nullable=False
     )
