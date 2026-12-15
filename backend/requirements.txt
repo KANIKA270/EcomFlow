@@ -1,4 +1,3 @@
-
 fastapi
 uvicorn
 sqlalchemy
@@ -6,7 +5,10 @@ psycopg2-binary
 pydantic
 pydantic-settings
 python-dotenv
-passlib[argon2]
+passlib[bcrypt]
+bcrypt<4.1
+python-jose[cryptography]
+email-validator
 python-multipart
 httpx
 alembic
