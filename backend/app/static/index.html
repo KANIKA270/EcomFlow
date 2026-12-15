@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcomFlow | Business Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:#f5f7fb;color:#20283b}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#17243a;color:white;padding:28px 18px}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px;margin:0 12px 8px}
+.tagline{font-size:11px;color:#aab8ca;margin:0 12px 35px}
+.nav-label{font-size:10px;color:#8292a8;letter-spacing:1.5px;margin:25px 12px 10px}
+.nav a{display:block;text-decoration:none;color:#c5cfdd;padding:12px;border-radius:8px;margin:4px 0;font-size:14px}
+.nav a.active,.nav a:hover{background:#293b58;color:white}
+.main{flex:1;padding:30px 36px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+h1{font-size:27px;margin:0 0 7px}
+.subtitle{color:#8792a4;font-size:13px}
+.profile{background:white;padding:10px 15px;border-radius:10px;font-size:13px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:25px}
+.card{background:white;border:1px solid #e9edf3;border-radius:13px;padding:21px}
+.metric-label{font-size:12px;color:#8993a3}
+.metric-value{font-size:29px;font-weight:750;margin:12px 0 6px}
+.metric-note{font-size:11px;color:#8792a4}
+.content-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+.section-title{font-size:16px;font-weight:700;margin:0 0 18px}
+.conversation{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #edf0f4;gap:12px}
+.person{font-size:13px;font-weight:650}
+.message{font-size:11px;color:#8792a4;margin-top:5px}
+.status{font-size:10px;padding:6px 9px;border-radius:20px;white-space:nowrap}
+.ai{background:#e8f0ff;color:#3866b3}
+.waiting{background:#fff1dc;color:#a66a13}
+.done{background:#e4f6ed;color:#278454}
+.case-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #edf0f4;font-size:12px;gap:10px}
+.activity{margin-top:20px}
+.activity p{font-size:12px;color:#788496;line-height:1.8}
+.demo{font-size:10px;background:#fff2d8;color:#91611a;padding:6px 10px;border-radius:20px}
+@media(max-width:950px){.metrics{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.sidebar{width:75px;padding:20px 8px}.logo{font-size:15px;margin:0 5px}.tagline,.nav-label{display:none}.nav a{font-size:0;text-align:center;padding:13px 3px}.main{padding:20px 14px}.metrics{gap:9px}.card{padding:14px}.metric-value{font-size:23px}.topbar{align-items:flex-start;gap:10px}.profile{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="logo">EcomFlow.</div>
+  <div class="tagline">Every Conversation Moves Business Forward.</div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <a class="active" href="#">▦ &nbsp; Overview</a>
+    <a href="#">▤ &nbsp; Conversations</a>
+    <a href="#">✦ &nbsp; AI Assistant</a>
+    <a href="#">▣ &nbsp; Support Cases</a>
+    <a href="#">▥ &nbsp; Analytics</a>
+  </nav>
+  <div class="nav-label">MANAGEMENT</div>
+  <nav class="nav">
+    <a href="#">▧ &nbsp; Knowledge Base</a>
+    <a href="#">♙ &nbsp; Employees</a>
+    <a href="#">⚙ &nbsp; Settings</a>
+  </nav>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div>
+      <h1>Business Overview</h1>
+      <div class="subtitle">Monitor conversations and customer support in one place.</div>
+    </div>
+    <div class="profile">Demo Workspace &nbsp; ●</div>
+  </header>
+  <div style="margin-bottom:20px"><span class="demo">SAMPLE DATA · PROTOTYPE PREVIEW</span></div>
+  <section class="metrics">
+    <div class="card"><div class="metric-label">Total Conversations</div><div class="metric-value">248</div><div class="metric-note">All customer channels</div></div>
+    <div class="card"><div class="metric-label">AI Resolved</div><div class="metric-value">186</div><div class="metric-note">Sample resolved conversations</div></div>
+    <div class="card"><div class="metric-label">Waiting for Agent</div><div class="metric-value">12</div><div class="metric-note">Need human attention</div></div>
+    <div class="card"><div class="metric-label">Open Support Cases</div><div class="metric-value">18</div><div class="metric-note">Received and in process</div></div>
+  </section>
+  <section class="content-grid">
+    <div class="card">
+      <h2 class="section-title">Recent Conversations</h2>
+      <div class="conversation"><div><div class="person">Aarav Mehta</div><div class="message">Can you tell me about my order?</div></div><span class="status ai">AI Active</span></div>
+      <div class="conversation"><div><div class="person">Priya Shah</div><div class="message">I would like to speak to an agent.</div></div><span class="status waiting">Waiting</span></div>
+      <div class="conversation"><div><div class="person">Rohan Patel</div><div class="message">Thank you for resolving my query.</div></div><span class="status done">Resolved</span></div>
+      <div class="conversation"><div><div class="person">Neha Desai</div><div class="message">What are your return policies?</div></div><span class="status ai">AI Active</span></div>
+    </div>
+    <div>
+      <div class="card">
+        <h2 class="section-title">Support Cases</h2>
+        <div class="case-row"><span>Refund request</span><span class="status waiting">In Process</span></div>
+        <div class="case-row"><span>Delivery follow-up</span><span class="status ai">Received</span></div>
+        <div class="case-row"><span>Product enquiry</span><span class="status done">Done</span></div>
+      </div>
+      <div class="card activity">
+        <h2 class="section-title">AI Assistant Activity</h2>
+        <p>✦ &nbsp; AI handles incoming customer questions first.</p>
+        <p>↗ &nbsp; Complex queries can be escalated to employees.</p>
+        <p>✓ &nbsp; Conversation history stays available for the team.</p>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

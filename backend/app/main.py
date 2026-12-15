@@ -1,5 +1,9 @@
+from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
 from app.core.config import settings
 from app.api.routes.auth import router as auth_router
 from app.api.routes.employees import router as employees_router
@@ -10,8 +14,21 @@ app = FastAPI(
     version=settings.APP_VERSION
 )
 
+STATIC_DIR = Path(__file__).parent / "static"
 
-@app.get("/")
+app.mount(
+    "/static",
+    StaticFiles(directory=STATIC_DIR),
+    name="static"
+)
+
+
+@app.get("/", include_in_schema=False)
+def dashboard():
+    return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/api")
 def home():
     return {
         "platform": settings.APP_NAME,
@@ -28,6 +45,6 @@ def health_check():
         "application": settings.APP_NAME
     }
 
-app.include_router(auth_router)
 
+app.include_router(auth_router)
 app.include_router(employees_router)
